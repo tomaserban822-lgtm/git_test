@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cinci dintre cele mai rapide animale terestre din lume.">
+    <title>Viteza pe sol — cinci animale extraordinare</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --night: #13091f;
+            --purple: #29113f;
+            --violet: #7138a8;
+            --orchid: #b164d1;
+            --lavender: #dcc3ef;
+            --cream: #fff7ff;
+            --muted: #c8afd8;
+            --line: rgba(231, 203, 245, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            padding: clamp(1rem, 4vw, 3rem);
+            color: var(--cream);
+            background:
+                radial-gradient(circle at 10% 12%, rgba(126, 61, 166, 0.34), transparent 28rem),
+                radial-gradient(circle at 88% 82%, rgba(96, 38, 133, 0.34), transparent 30rem),
+                linear-gradient(145deg, #09040f, var(--night) 52%, #1e0b2d);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        .pulse {
+            position: fixed;
+            z-index: -1;
+            width: clamp(17rem, 38vw, 37rem);
+            aspect-ratio: 1;
+            border: 1px solid rgba(211, 169, 238, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .pulse-one {
+            top: -14vw;
+            left: -10vw;
+            animation: drift-one 10s ease-in-out infinite alternate;
+        }
+
+        .pulse-two {
+            right: -13vw;
+            bottom: -18vw;
+            animation: drift-two 12s ease-in-out infinite alternate;
+        }
+
+        main {
+            width: min(78rem, 100%);
+            margin: 0 auto;
+            padding: clamp(1.5rem, 6vw, 5rem);
+            border: 1px solid var(--line);
+            border-radius: clamp(1.5rem, 4vw, 3rem);
+            background: rgba(37, 18, 55, 0.76);
+            box-shadow:
+                0 2.5rem 7rem rgba(0, 0, 0, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(22px);
+            animation: arrive 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            margin-bottom: clamp(2.5rem, 7vw, 5rem);
+            animation: slide-in 0.9s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin: 0;
+            color: var(--orchid);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 2.75rem;
+            height: 0.22rem;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--violet), var(--orchid));
+            animation: stretch 1.2s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.72rem 1.05rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--cream);
+            background: rgba(186, 109, 218, 0.08);
+            font-weight: 700;
+            text-decoration: none;
+            transition:
+                transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+                background 280ms ease,
+                border-color 280ms ease,
+                box-shadow 280ms ease;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus-visible {
+            transform: translateY(-0.25rem) scale(1.03);
+            border-color: rgba(220, 195, 239, 0.42);
+            background: rgba(186, 109, 218, 0.18);
+            box-shadow: 0 0.8rem 1.8rem rgba(0, 0, 0, 0.26);
+        }
+
+        .nav-link:focus-visible {
+            outline: 3px solid var(--orchid);
+            outline-offset: 4px;
+        }
+
+        h1 {
+            max-width: 13ch;
+            margin: 0;
+            font-size: clamp(3.1rem, 10vw, 7.8rem);
+            font-weight: 800;
+            line-height: 0.91;
+            letter-spacing: -0.075em;
+            animation: slide-in 1s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        h1 span {
+            display: inline-block;
+            color: transparent;
+            background: linear-gradient(95deg, var(--orchid), var(--lavender), var(--violet));
+            background-clip: text;
+            -webkit-background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 4s linear infinite;
+        }
+
+        .intro {
+            max-width: 48rem;
+            margin: clamp(1.75rem, 4vw, 2.75rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--muted);
+            font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+            line-height: 1.85;
+            animation: slide-in 1s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .animal-list {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: clamp(1rem, 2.5vw, 1.75rem);
+        }
+
+        .animal-card {
+            grid-column: span 4;
+            overflow: hidden;
+            margin: 0;
+            border: 1px solid var(--line);
+            border-radius: 1.75rem;
+            background: rgba(48, 24, 69, 0.82);
+            box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.22);
+            animation: card-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+            transition:
+                transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 360ms ease,
+                box-shadow 360ms ease;
+        }
+
+        .animal-card:nth-child(1),
+        .animal-card:nth-child(5) {
+            grid-column: span 6;
+        }
+
+        .animal-card:nth-child(1) {
+            animation-delay: 0.48s;
+        }
+
+        .animal-card:nth-child(2) {
+            animation-delay: 0.58s;
+        }
+
+        .animal-card:nth-child(3) {
+            animation-delay: 0.68s;
+        }
+
+        .animal-card:nth-child(4) {
+            animation-delay: 0.78s;
+        }
+
+        .animal-card:nth-child(5) {
+            animation-delay: 0.88s;
+        }
+
+        .animal-card:hover,
+        .animal-card:focus-within {
+            z-index: 2;
+            transform: translateY(-0.65rem) scale(1.025);
+            border-color: rgba(220, 195, 239, 0.38);
+            box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.38);
+        }
+
+        .animal-card img {
+            width: 100%;
+            height: clamp(16rem, 28vw, 22rem);
+            display: block;
+            object-fit: cover;
+            filter: saturate(0.85) contrast(1.05);
+            transition:
+                transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+                filter 500ms ease;
+        }
+
+        .animal-card:hover img,
+        .animal-card:focus-within img {
+            transform: scale(1.08);
+            filter: saturate(1.1) contrast(1.05);
+        }
+
+        .animal-copy {
+            padding: clamp(1.25rem, 3vw, 2rem);
+        }
+
+        .animal-copy h2 {
+            margin: 0 0 0.35rem;
+            font-size: clamp(1.55rem, 3vw, 2.25rem);
+            letter-spacing: -0.035em;
+        }
+
+        .location {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: var(--orchid);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .animal-copy p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        @keyframes arrive {
+            from {
+                opacity: 0;
+                transform: translateY(2.5rem) scale(0.94);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes slide-in {
+            from {
+                opacity: 0;
+                transform: translateY(2rem);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes card-rise {
+            from {
+                opacity: 0;
+                transform: translateY(3.5rem) scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes stretch {
+            from {
+                width: 0;
+            }
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes drift-one {
+            to {
+                transform: translate(9vw, 6vw) scale(1.12);
+            }
+        }
+
+        @keyframes drift-two {
+            to {
+                transform: translate(-8vw, -7vw) scale(0.92);
+            }
+        }
+
+        @media (max-width: 850px) {
+            .animal-card,
+            .animal-card:nth-child(1),
+            .animal-card:nth-child(5) {
+                grid-column: span 6;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0.75rem;
+            }
+
+            main {
+                margin: 0.75rem 0;
+                border-radius: 1.6rem;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .animal-list {
+                grid-template-columns: 1fr;
+            }
+
+            .animal-card,
+            .animal-card:nth-child(1),
+            .animal-card:nth-child(5) {
+                grid-column: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pulse pulse-one" aria-hidden="true"></div>
+    <div class="pulse pulse-two" aria-hidden="true"></div>
+
+    <main>
+        <header class="topbar">
+            <p class="eyebrow">Viteza pe sol</p>
+            <nav class="nav-links" aria-label="Navigare pagini">
+                <a class="nav-link" href="secondpage.html">
+                    <span>Pagina a doua</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+                <a class="nav-link" href="index.html">
+                    <span aria-hidden="true">←</span>
+                    <span>Pagina principală</span>
+                </a>
+            </nav>
+        </header>
+
+        <h1>Cinci viteze <span>de legenda</span></h1>
+        <p class="intro">
+            De pe savanele africane până în câmpiile Americii, aceste animale
+            transformă fiecare pas într-o demonstrație de putere și agilitate.
+        </p>
+
+        <section class="animal-list" aria-label="Cinci animale terestre rapide">
+            <article class="animal-card">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Male_cheetah_facing_left_in_South_Africa.jpg/330px-Male_cheetah_facing_left_in_South_Africa.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="Ghepard în Africa">
+                <div class="animal-copy">
+                    <h2>Ghepardul</h2>
+                    <span class="location">Africa · până la 110 km/h</span>
+                    <p>Ghepardul accelerează spectaculos pe savană, atingând viteze impresionante în câteva secunde. Corpul lui aerodinamic și ghearele speciale îl transformă într-un vânător fulger. Fiecare mișcare este calculată pentru prinderea rapidă a pradei.</p>
+                </div>
+            </article>
+
+            <article class="animal-card">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Antilocapra_americana.jpg/330px-Antilocapra_americana.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="Antilocapra americană în câmpie" loading="lazy">
+                <div class="animal-copy">
+                    <h2>Antilocapra</h2>
+                    <span class="location">America de Nord · până la 98 km/h</span>
+                    <p>Antilocapra americană poate alerga ore întregi cu viteze mari. Ochii săi excepționali și membrele elastice îi oferă avantajul perfect pe câmpiile largi. Rezistența lui îl ajută să scape ușor de prădători.</p>
+                </div>
+            </article>
+
+            <article class="animal-card">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Struthio_Diversity.jpg/330px-Struthio_Diversity.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="Struți în habitatul lor" loading="lazy">
+                <div class="animal-copy">
+                    <h2>Struțul</h2>
+                    <span class="location">Africa · până la 70 km/h</span>
+                    <p>Struțul este cea mai mare pasăre din lume și un alergător extraordinar. Picioarele sale lungi acționează ca niște arcuri puternice, fiecare pas acoperind distanțe mari. Fiecare pas eliberează o explozie.</p>
+                </div>
+            </article>
+
+            <article class="animal-card">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/GraceTheGreyhound.jpg/330px-GraceTheGreyhound.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="Greyhound într-un parc" loading="lazy">
+                <div class="animal-copy">
+                    <h2>Greyhound-ul</h2>
+                    <span class="location">Europa · până la 72 km/h</span>
+                    <p>Greyhound-ul combină eleganța cu o accelerare impresionantă. Columna sa flexibilă și pieptul adânc îi permit să atingă viteza maximă într-o distanță foarte scurtă. Această formă îi oferă o eficiență incredibilă.</p>
+                </div>
+            </article>
+
+            <article class="animal-card">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Scrub_Hare_%28Lepus_saxatilis%29_close-up_%2830544290256%29_%282%29.jpg/330px-Scrub_Hare_%28Lepus_saxatilis%29_close-up_%2830544290256%29_%282%29.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="Iepure în habitat natural" loading="lazy">
+                <div class="animal-copy">
+                    <h2>Iepurele</h2>
+                    <span class="location">Eurasia · până la 80 km/h</span>
+                    <p>Iepurele supraviețuiește datorită vitezei și schimbărilor brusce de direcție. Picioarele puternice și reflexele rapide îl ajută să evadeze în teren deschis sau dens. Aceste abilități îl fac dificil de urmărit.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

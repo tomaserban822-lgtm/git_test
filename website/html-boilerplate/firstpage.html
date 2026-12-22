@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prima pagină a călătoriei mele în lumea webului.">
+    <title>Prima pagină — călătoria mea</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --cream: #fff9ed;
+            --paper: #fffdf8;
+            --sun: #ffb347;
+            --coral: #ff7657;
+            --peach: #ffc6a3;
+            --rose: #df4b62;
+            --ink: #402a24;
+            --muted: #77574d;
+            --line: rgba(112, 64, 48, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            display: grid;
+            place-items: center;
+            padding: clamp(1rem, 4vw, 3rem);
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 10% 15%, rgba(255, 205, 126, 0.8), transparent 28rem),
+                radial-gradient(circle at 92% 88%, rgba(255, 139, 116, 0.42), transparent 30rem),
+                linear-gradient(135deg, var(--cream), #ffe9d2 55%, #ffd8c8);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        .orb {
+            position: fixed;
+            z-index: -1;
+            border-radius: 50%;
+            filter: blur(2px);
+            pointer-events: none;
+        }
+
+        .orb-one {
+            top: -12vw;
+            left: -8vw;
+            width: clamp(16rem, 34vw, 35rem);
+            aspect-ratio: 1;
+            background: rgba(255, 191, 73, 0.5);
+            animation: float-one 9s ease-in-out infinite alternate;
+        }
+
+        .orb-two {
+            right: -10vw;
+            bottom: -16vw;
+            width: clamp(19rem, 42vw, 40rem);
+            aspect-ratio: 1;
+            background: rgba(255, 104, 82, 0.28);
+            animation: float-two 11s ease-in-out infinite alternate;
+        }
+
+        .orb-three {
+            top: 52%;
+            left: 6%;
+            width: 7rem;
+            aspect-ratio: 1;
+            background: rgba(255, 244, 190, 0.8);
+            animation: bob 5s ease-in-out infinite;
+        }
+
+        main {
+            width: min(70rem, 100%);
+            padding: clamp(2rem, 7vw, 5.5rem);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: clamp(1.5rem, 4vw, 3rem);
+            background: rgba(255, 253, 248, 0.82);
+            box-shadow:
+                0 2.5rem 7rem rgba(148, 72, 48, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(22px);
+            animation: arrive 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin: 0 0 1.25rem;
+            color: var(--rose);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: slide-in 0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 2.75rem;
+            height: 0.22rem;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--sun), var(--coral));
+            animation: stretch 1.2s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        h1 {
+            max-width: 11ch;
+            margin: 0;
+            font-size: clamp(3.1rem, 10vw, 7.6rem);
+            font-weight: 800;
+            line-height: 0.91;
+            letter-spacing: -0.075em;
+            animation: slide-in 1s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        h1 span {
+            display: inline-block;
+            color: transparent;
+            background: linear-gradient(95deg, var(--rose), var(--coral), var(--sun));
+            background-clip: text;
+            -webkit-background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 4s linear infinite;
+        }
+
+        .intro {
+            max-width: 48rem;
+            margin: clamp(1.75rem, 4vw, 2.75rem) 0;
+            color: var(--muted);
+            font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+            line-height: 1.85;
+            animation: slide-in 1s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        nav {
+            animation: slide-in 1s 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav-link {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 1.25rem;
+            min-height: 4.25rem;
+            padding: 1rem 1.35rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.62);
+            font-weight: 750;
+            text-decoration: none;
+            box-shadow: 0 0.55rem 1.5rem rgba(124, 70, 52, 0.08);
+            transition:
+                transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 280ms ease,
+                border-color 280ms ease;
+        }
+
+        .nav-link::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(110deg, var(--sun), var(--coral));
+            transform: translateY(102%);
+            transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-link:hover,
+        .nav-link:focus-visible {
+            transform: translateY(-0.35rem) scale(1.035);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 1.1rem 2.2rem rgba(195, 79, 54, 0.24);
+        }
+
+        .nav-link:hover::before,
+        .nav-link:focus-visible::before {
+            transform: translateY(0);
+        }
+
+        .nav-link:focus-visible {
+            outline: 3px solid var(--rose);
+            outline-offset: 4px;
+        }
+
+        .arrow {
+            display: grid;
+            place-items: center;
+            width: 2.25rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--ink);
+            color: #fff;
+            transition:
+                transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+                background 320ms ease;
+        }
+
+        .nav-link:hover .arrow,
+        .nav-link:focus-visible .arrow {
+            transform: translateX(0.32rem) rotate(-12deg);
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        @keyframes arrive {
+            from {
+                opacity: 0;
+                transform: translateY(2.5rem) scale(0.94);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes slide-in {
+            from {
+                opacity: 0;
+                transform: translateY(2rem);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes stretch {
+            from {
+                width: 0;
+            }
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes float-one {
+            to {
+                transform: translate(9vw, 6vw) scale(1.12);
+            }
+        }
+
+        @keyframes float-two {
+            to {
+                transform: translate(-8vw, -7vw) scale(0.92);
+            }
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(-2.5rem) translateX(1.5rem);
+            }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                align-items: start;
+                padding: 0.75rem;
+            }
+
+            main {
+                margin: 0.75rem 0;
+                border-radius: 1.6rem;
+            }
+
+            .nav-list {
+                flex-direction: column;
+            }
+
+            .nav-link {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+    <div class="orb orb-three" aria-hidden="true"></div>
+
+    <main>
+        <p class="eyebrow">Călătoria mea începe aici</p>
+        <h1>Prima <span>pagină</span></h1>
+        <p class="intro">
+            Aceasta este prima pagină a site-ului meu. Aici am început să învăț HTML
+            și să explorez cum să creez pagini web. Este un spațiu cald pentru a
+            experimenta și a învăța, transformând curiozitatea în ceva real.
+        </p>
+
+        <nav aria-label="Navigare pagini">
+            <ul class="nav-list">
+                <li>
+                    <a class="nav-link" href="index.html">
+                        <span>Pagina principală</span>
+                        <span class="arrow" aria-hidden="true">←</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link" href="secondpage.html">
+                        <span>Pagina a doua</span>
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </main>
+</body>
+</html>
